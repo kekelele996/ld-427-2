@@ -80,7 +80,7 @@ class BudgetItem(TimestampedModel):
         ordering = ["sort_order", "id"]
 
     def recalculate_variance(self) -> None:
-        self.variance_amount = self.spent_amount - self.budget_amount
+        self.variance_amount = self.budget_amount - self.spent_amount
 
     def __str__(self) -> str:
         return f"{self.budget_sheet_id}:{self.category}:{self.subcategory_name}"

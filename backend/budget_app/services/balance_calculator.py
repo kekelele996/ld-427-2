@@ -21,7 +21,7 @@ class BalanceCalculator:
     def recalculate_sheet(self, sheet: BudgetSheet) -> BudgetSheet:
         spent_total = sheet.items.aggregate(total=Sum("spent_amount")).get("total") or Decimal("0.00")
         frozen_total = (
-            ExpenseRecord.objects.filter(budget_item__budget_sheet=sheet, status=ExpenseStatus.APPROVED)
+            ExpenseRecord.objects.filter(budget_item__budget_sheet=sheet, status=ExpenseStatus.SUBMITTED)
             .aggregate(total=Sum("amount"))
             .get("total")
             or Decimal("0.00")
